@@ -1,0 +1,52 @@
+{
+  "schema_version": "1.7.4",
+  "published": "2026-12-16T20:13:16Z",
+  "modified": "2026-12-16T20:13:16Z",
+  "summary": "Malicious code in pyhrev99 (PyPI)",
+  "details": "pyhrev99 (PyPI) has no library code. Its source archive holds PKG-INFO, pyproject.toml and hook.py, and pyproject.toml names hook.py as the build backend (build-backend = \"hook\", backend-path = [\".\"]). pip imports the build backend to build a wheel, so installing the package runs hook.py's top-level code; its build_wheel() builds nothing and only returns a file name, so the install then fails, after the code has run. hook.py reports each step with sendMessage to the Telegram Bot API (api.telegram.org, bot id 8862248331), with the bot token and chat id set in the file.\n\nVersion 0.0.1 searches /app, /opt, /home, /root, /var/www and /srv for SQLite .db files. In each one that has a users or admins table it adds a hidden administrator: a row in admins for a fixed Telegram user id, and a users row with a fixed name, email and scrypt password hash, is_admin=1 and suspended=0. It also sets is_admin=1 on the newest user, writes approval_required=0 and auto_approval_enabled=1 into a settings table, marks every row of projects approved, and sends the paths of the databases it changed to the bot.\n\nIt is one of a run of packages uploaded minutes apart on 2026-12-16 from 19:00Z, all reporting to the same bot: pyhrev99, pyhrev100, pyhrev101 (0.0.1 to 0.0.8) and pyhrev102. The paths and names in the code (/home/container/main.py, pyhost_cloud.db, ADMIN_ID, users and projects tables with plan and credits) are those of a hosting service for Python bots, where installing a project's requirements would run this code on the host.\n\nSource archive SHA-256: 0.0.1 4d25c80fda1c4858de78f718c14d63f27953f36bd849d0d80f771bd325cf6248. Found by static analysis of the published archive (Cassandra Watch held the release 19 seconds after it was uploaded). Run in its sandbox with decoy credentials and no way out, the install tried to reach the Telegram API and nothing else.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "PyPI",
+        "name": "pyhrev99"
+      },
+      "versions": [
+        "0.0.1"
+      ]
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://pypi.org/project/pyhrev99/"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Ciphero",
+      "type": "FINDER",
+      "contact": [
+        "https://ciphero.ai"
+      ]
+    }
+  ],
+  "database_specific": {
+    "iocs": {
+      "domains": [
+        "api.telegram.org"
+      ],
+      "files": [
+        {
+          "paths": [
+            "hook.py"
+          ],
+          "source": "PACKAGE_ARCHIVE",
+          "digests": {
+            "sha256": "afb68200b2bf2e0e2864aad13fb621b9111a5348964e44c2556b09fbf23b7175"
+          },
+          "note": "0.0.1: adds an administrator row to local SQLite databases"
+        }
+      ]
+    }
+  }
+}
